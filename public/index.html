@@ -1,12 +1,28 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="ru">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="">
+    <meta name="description" content="Поиск льготных лекарств в аптеках Санкт-Петербурга">
+    <meta name="theme-color" content="#2563eb">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#020617' : '#2563eb')
+        } catch (e) {
+          // localStorage или matchMedia недоступны — остаётся светлая тема
+        }
+      })()
+    </script>
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
     <title>Поиск льготных лекарств СПБ</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></script>
   </head>
   <body>
     <div id="app"></div>

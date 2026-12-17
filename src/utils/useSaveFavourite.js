@@ -1,25 +1,32 @@
-import {isNotEmptyTextNode} from "eslint-plugin-vue/lib/utils/indent-utils";
+import {reactive} from 'vue'
 
-export function saveFavourite(code, data) {
-    let savedData = JSON.parse(localStorage.getItem(code))
-    let result = []
-
-    if (savedData) {
-        const index = savedData.findIndex(item => item === data)
-        if (index !== -1)
-            savedData.splice(index, 1)
-        else {
-            savedData.push(data)
-        }
-
-        localStorage.setItem(code, JSON.stringify(savedData))
-    } else {
-        result.push(data)
-        localStorage.setItem(code, JSON.stringify(result))
+function readList(code) {
+    try {
+        const saved = JSON.parse(localStorage.getItem(code) ?? '[]')
+        return Array.isArray(saved) ? saved : []
+    } catch {
+        return []
     }
 }
 
+export const favourites = reactive({
+    drug: readList('drug'),
+    store: readList('store'),
+})
+
+export function saveFavourite(code, data) {
+    const list = favourites[code]
+    const index = list.indexOf(data)
+
+    if (index === -1) {
+        list.push(data)
+    } else {
+        list.splice(index, 1)
+    }
+
+    localStorage.setItem(code, JSON.stringify(list))
+}
+
 export function checkFavourite(code, data) {
-    let savedData = localStorage.getItem(code)
-    return savedData ? savedData.includes(data) : false
+    return favourites[code].includes(data)
 }
