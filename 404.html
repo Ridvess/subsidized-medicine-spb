@@ -1,1 +1,13 @@
-index.html
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Поиск льготных лекарств в аптеках Санкт-Петербурга"><meta name="theme-color" content="#2563eb"><script>(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#020617' : '#2563eb')
+        } catch (e) {
+          // localStorage или matchMedia недоступны — остаётся светлая тема
+        }
+      })()</script><link rel="icon" href="favicon.ico"><title>Поиск льготных лекарств СПБ</title><script defer="defer" src="js/chunk-vendors.84809391.js"></script><script defer="defer" src="js/app.7216100b.js"></script><link href="css/app.c269dd58.css" rel="stylesheet"></head><body><div id="app"></div></body></html>
